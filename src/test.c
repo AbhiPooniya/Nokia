@@ -3,10 +3,8 @@
 #include "vmgraph.h"
 #include "vmchset.h"
 #include "vmstdlib.h"
-#include "vmres.h"
 #include "vmlog.h"
 #include "vmtimer.h"
-#include "vmalert.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -211,7 +209,6 @@ static void on_tick(VMINT tid) {
             g_elapsed_sec++;
             if (g_is_countdown && g_elapsed_sec == g_target_sec && !g_alerted_overtime) {
                 g_alerted_overtime = 1;
-                /* Vibrate / beep alert if supported */
                 vm_switch_power_saving_mode(turn_off_mode);
             }
         } else {
