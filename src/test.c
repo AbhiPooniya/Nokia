@@ -6,7 +6,6 @@
 #include "vmres.h"
 #include "vmlog.h"
 #include "vmtimer.h"
-#include "vmdcl.h"
 #include "vmalert.h"
 #include <stdio.h>
 #include <string.h>
