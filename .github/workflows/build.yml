@@ -1,0 +1,17 @@
+name: Build VXP
+on: [workflow_dispatch, push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM GCC & Build Tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi make python3
+      - name: Compile VXP
+        run: make
+      - name: Upload VXP
+        uses: actions/upload-artifact@v4
+        with:
+          name: study_timer_vxp
+          path: "*.vxp"
