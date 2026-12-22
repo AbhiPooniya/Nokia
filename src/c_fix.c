@@ -13,7 +13,7 @@ extern volatile unsigned long* return_sp;
 void _sbrk(){}
 void _write(int fd, const void* buffer, unsigned int count){
 	LOG_M((const char*)buffer);
-	return count;
+	return;
 }
 void _close(){}
 void _lseek(){}
